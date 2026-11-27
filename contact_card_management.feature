@@ -194,17 +194,17 @@ Feature: Contact Card Management
     Given my contact card has no avatar
     When I add an avatar image
     Then my contact card should display the avatar
-    And the stored avatar should be WebP of at most 32KB (ADR-042)
+    And the stored avatar should be lossy WebP of at most 8192 bytes (ADR-042)
 
   @avatar @implemented
   Scenario: Oversized avatar input is normalized, not rejected
     Given I am adding an avatar
     When I select an image larger than 32KB
-    Then core should convert and resize it to WebP of at most 32KB
+    Then core should convert and resize it to lossy WebP of at most 8192 bytes
     And the normalized avatar should be saved
-    # Core owns the conversion pipeline (ADR-042): any common input format
-    # (PNG, JPEG, BMP, WebP) is accepted and normalized; frontends never
-    # convert and users never see a size error for common photos.
+    # Core owns conversion (ADR-042): accepted PNG, JPEG, BMP and WebP inputs
+    # are normalized within Core's decoded-image limits. Frontends never
+    # convert images themselves.
 
   @avatar @implemented
   Scenario: Remove avatar from contact card
