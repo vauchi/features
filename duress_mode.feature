@@ -383,7 +383,7 @@ Feature: Duress Mode
 
   # ADR-080: a wipe sent from another device runs in the coercer's hands, who
   # sees the app wipe itself. Accepted (owner, 2026-11-07).
-  @edge @planned @issue-1117
+  @edge @implemented @issue-1117
   Scenario: Leaving Vauchi on another device with the wipe choice wipes a phone in duress
     Given I am in duress mode on this device
     When I leave Vauchi on another of my devices and choose to wipe my other devices
