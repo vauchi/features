@@ -381,6 +381,15 @@ Feature: Duress Mode
     And the update should be processed silently
     And it will be visible in real mode later
 
+  # ADR-080: a wipe sent from another device runs in the coercer's hands, who
+  # sees the app wipe itself. Accepted (owner, 2026-11-07).
+  @edge @planned @issue-1117
+  Scenario: Leaving Vauchi on another device with the wipe choice wipes a phone in duress
+    Given I am in duress mode on this device
+    When I leave Vauchi on another of my devices and choose to wipe my other devices
+    Then the real profile running in the background should apply the wipe
+    And every profile on this device should be destroyed
+
   @edge @implemented
   Scenario: Backup includes duress profile
     Given duress mode is enabled
