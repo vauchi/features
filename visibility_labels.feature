@@ -45,6 +45,8 @@ Feature: Visibility Labels
   @label-rename @implemented
   Scenario: Rename an existing label
     Given I have a label "Work"
+    And contact "Bob" is in label "Work"
+    And I make field "Work Phone" visible only to label "Work"
     When I rename the label "Work" to "Colleagues"
     Then the label should be named "Colleagues"
     And all contacts in the label should remain
