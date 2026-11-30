@@ -270,7 +270,7 @@ Feature: Contacts Management
     Then only "Bob Smith" should remain
     And all contact info should be preserved
 
-  @merge @planned @issue-1432
+  @merge @implemented @issue-1432
   Scenario: Reject cross-kind merge
     Given I have an imported contact "Carol" and an exchanged contact "Bob"
     When I try to merge them in either order
