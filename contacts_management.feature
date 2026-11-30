@@ -270,6 +270,13 @@ Feature: Contacts Management
     Then only "Bob Smith" should remain
     And all contact info should be preserved
 
+  @merge @planned @issue-1432
+  Scenario: Reject cross-kind merge
+    Given I have an imported contact "Carol" and an exchanged contact "Bob"
+    When I try to merge them in either order
+    Then the merge should be rejected
+    And both contacts should remain unchanged
+
   @merge @implemented
   Scenario: Dismiss duplicate suggestion
     Given I see a duplicate suggestion for Bob and Robert
