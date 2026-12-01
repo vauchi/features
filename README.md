@@ -22,6 +22,12 @@ Every scenario is tagged with its implementation status:
   a scenario nobody is working on is not published here
 - `@wip` — actively being implemented (temporary, feature branches only)
 
+A scenario that only a phone or desktop can show carries `@native` beside
+its status tag:
+
+- `@native` — platform-only: proven by the device harnesses
+  (vauchi/private#319), not Core's cucumber
+
 This repository describes what Vauchi does. Scenarios for features that
 are not being built yet are kept with the maintainers' planning notes
 and published here when work on them starts.

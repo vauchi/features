@@ -43,21 +43,21 @@ Feature: Security
     And compromising a past key should not reveal future messages
   # Private Key Protection
 
-  @keys @implemented
+  @keys @implemented @native
   Scenario: Private keys stored in secure enclave
     Given my device has a secure enclave
     Then my private keys should be stored in the secure enclave
     And private keys should never be extractable
     And cryptographic operations should happen within the enclave
 
-  @keys @implemented
+  @keys @implemented @native
   Scenario: Private keys on devices without secure enclave
     Given my device has no secure enclave
     Then private keys should be encrypted with device-specific key
     And the encrypted keys should be stored in app-private storage
     And memory containing keys should be locked from swapping
 
-  @keys @implemented
+  @keys @implemented @native
   Scenario: Private key memory protection
     Given cryptographic operations are in progress
     When the operation completes
@@ -145,7 +145,7 @@ Feature: Security
     And the SMK should be stored in platform secure storage
     And database files should be unreadable without the key
 
-  @data @implemented
+  @data @implemented @native
   Scenario: Memory dump protection
     Given sensitive data is in memory
     Then memory should be protected from dumps
