@@ -92,6 +92,7 @@ Feature: Duress Mode
   @setup @implemented
   Scenario: Duress password strength requirements
     Given my device has no biometric unlock
+    And app password is enabled
     And I am setting up a duress password
     Then the app password and the duress password should each meet:
       | requirement        | description                                   |
@@ -99,7 +100,8 @@ Feature: Duress Mode
       | Hard to guess      | The same strength rule as a backup password   |
       | Different from app | The duress password must not match it         |
     And a weak app password should be named, with an offer to change it
-    And while duress is set, the app password should not change to a weak one
+    When I finish setting up the duress password
+    Then while duress is set, the app password should not change to a weak one
 
   @setup @implemented
   Scenario: Configure decoy contacts
@@ -116,7 +118,7 @@ Feature: Duress Mode
 
   @decoy @implemented
   Scenario: Decoy contacts are static (no sync)
-    Given I have decoy contacts configured
+    Given I have configured duress mode with decoy contacts
     Then decoy contacts should not sync
     And decoy contacts should not receive updates
     And decoy contacts are just display data
@@ -148,9 +150,9 @@ Feature: Duress Mode
   @unlock @implemented
   Scenario: Cannot access real contacts from duress mode
     Given I have unlocked with the duress credential
-    When I try to access hidden settings or contacts
-    Then I should not be able to reach real contacts
-    And attempting secret gestures should do nothing
+    When I look through every screen, settings included
+    Then no screen should show a real contact, group, tag or place
+    And no real encryption key should be reachable from the foreground
   # ============================================================
   # Duress Mode Behavior
   # ============================================================
@@ -200,6 +202,7 @@ Feature: Duress Mode
   @alert @implemented
   Scenario: A duress unlock sends nothing
     Given I have exchanged contacts
+    And I have configured duress mode
     When I unlock the app with the duress credential
     Then nothing should be queued for any contact
     And an alert claiming to be a duress alert should be rejected
@@ -210,8 +213,9 @@ Feature: Duress Mode
   @security @implemented
   Scenario: Decoy profile has separate database
     Given I have configured duress mode
-    Then the decoy contacts should be stored in a separate encrypted database
-    And the decoy database should use the duress credential for encryption
+    Then the decoy contacts should be stored in a separate database, sealed in one row of the storage file
+    And the decoy database should be sealed under a mask key derived one way from the storage key
+    And the mask key should not be derived from the duress credential
     And the real database should not be accessible with the duress credential
 
   @security @implemented
@@ -236,9 +240,10 @@ Feature: Duress Mode
   @security @implemented
   Scenario: Both databases use strong encryption
     Given I have configured duress mode
-    Then the real database should use normal encryption
-    And the decoy database should use separate encryption
-    And each database key derived from respective credential
+    Then the real database should be encrypted under the storage key
+    And the decoy database should be sealed under the mask key
+    And the mask key should be derived from the storage key, one way
+    And neither key should be derived from the app password or the duress credential
 
   @security @implemented
   Scenario: The storage file does not reveal whether a duress PIN exists
@@ -263,7 +268,7 @@ Feature: Duress Mode
 
   @believability @implemented
   Scenario: Decoy profile has realistic timestamps
-    Given I have decoy contacts
+    Given I have configured duress mode with decoy contacts
     Then decoy contacts should show:
       | field        | behavior                                  |
       | Added date   | Past dates inside a documented window     |
@@ -274,9 +279,9 @@ Feature: Duress Mode
   Scenario: Settings reflect decoy state
     Given I am in duress mode
     When I view settings
-    Then settings should show decoy identity name
+    Then settings should show my name, as the copy of my real card holds it
     And "contacts count" should match decoy count
-    And storage usage should be plausible
+    And settings should show no storage usage figure
   # ============================================================
   # Edge Cases
   # ============================================================
@@ -286,8 +291,9 @@ Feature: Duress Mode
     Given I have configured duress mode
     When I navigate to Privacy settings in normal mode
     And I disable duress mode
-    Then the decoy database should be deleted
-    And the duress credential should no longer work
+    Then the duress credential should no longer work
+    And the decoy contacts should be kept
+    And the groups, tags and places made in duress sessions should be discarded
 
   @edge @implemented
   Scenario: Cannot disable duress mode from duress mode
@@ -393,6 +399,7 @@ Feature: Duress Mode
   @edge @implemented
   Scenario: Backup includes duress profile
     Given duress mode is enabled
+    And I have configured decoy contacts
     When I create an encrypted backup
     Then the backup should include duress settings
     And decoy profile should be included

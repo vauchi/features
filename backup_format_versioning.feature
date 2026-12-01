@@ -107,7 +107,7 @@ Feature: Backup Format Versioning
     Given I have contacts, groups and explicit per-contact sharing choices
     And some contacts are archived, blocked or ignored
     When I export a password full backup
-    Then its outer format version should be 0x06
+    Then its outer format version should be 0x07
     When I restore it onto a fresh installation and restart the application
     Then my identity, own card and contacts should match the snapshot
     And all group metadata and explicit allow and deny choices should match

@@ -36,7 +36,7 @@ Feature: Identity Management
   Scenario: Display name validation
     Given I am on the identity setup screen
     When I try to set an empty display name
-    Then I should see an error "Display name is required"
+    Then I should see an error "Please enter your name."
     And I should not be able to proceed
 
   # Identity Backup & Recovery
@@ -63,15 +63,21 @@ Feature: Identity Management
   Scenario Outline: Password strength validation
     Given I am creating an identity backup
     When I enter password "<password>"
-    Then the password strength indicator should show "<strength>"
+    Then the password should be rated "<strength>"
     And backup creation should be "<allowed>"
 
+    # Core scores a password from 0 to 4: too weak, weak, fair, strong,
+    # very strong. It refuses a backup password below "strong" or under 8
+    # characters. It names the level of an accepted password; for a refused
+    # one it reports only that the password is too weak.
     Examples:
-      | password          | strength | allowed     |
-      | abc               | weak     | not allowed |
-      | password123       | weak     | not allowed |
-      | MyP@ssw0rd        | medium   | allowed     |
-      | C0mpl3x!P@$$w0rd  | strong   | allowed     |
+      | password          | strength    | allowed     |
+      | abc               | too weak    | not allowed |
+      | tulipsok          | weak        | not allowed |
+      | tulipsandmoon     | fair        | not allowed |
+      | tulipsandmoonrise | strong      | allowed     |
+      | MyP@ssw0rd        | very strong | allowed     |
+      | C0mpl3x!P@$$w0rd  | very strong | allowed     |
 
   @recovery @implemented
   Scenario: Restore identity from backup
@@ -102,14 +108,14 @@ Feature: Identity Management
 
   # Identity Security
 
-  @security @implemented
+  @security @implemented @native
   Scenario: Private keys never exposed in logs
     Given I have an existing identity
     When any operation involving private keys occurs
     Then private key material should never appear in logs
     And private key material should never appear in crash reports
 
-  @security @implemented
+  @security @implemented @native
   Scenario: Secure memory handling for keys
     Given I am performing cryptographic operations
     When the operation completes
