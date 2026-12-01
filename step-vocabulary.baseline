@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: 2026 Mattia Egloff <mattia.egloff@pm.me>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Steps that named a presentation term when lint:step-vocabulary arrived
+# (ADR-078 item 14, vauchi/private#1470; terms in vauchi/scripts'
+# scripts/check-step-vocabulary.terms.txt). One line per hit:
+# "<file>: <term>: <step text>"; a step held twice is listed twice. This
+# list may only shrink: restate the step in domain words, then delete its
+# line here.
+accessibility.feature: screen: Given I am using a screen reader on desktop
+accessibility.feature: screen: Then the screen reader should announce the window title
+accessibility.feature: screen: When I navigate to the contacts list with a screen reader
+accessibility.feature: screen: When a screen reader reads the card
+accessibility.feature: dialog: Given a dialog or menu is open
+accessibility.feature: menu: Given a dialog or menu is open
+accessibility.feature: icons: And icons or text should accompany color indicators
+accessibility.feature: icons: And small icons should have expanded hit areas
+accessibility.feature: screen: Given I open the Settings screen
+backup_reminder.feature: toast: Then I should see a backup reminder toast
+backup_reminder.feature: toast: And the toast message should mention backing up to protect my identity
+backup_reminder.feature: toast: And the toast should expose a "backup_now" action
+backup_reminder.feature: toast: Then I should not see a backup reminder toast
+backup_reminder.feature: toast: Then I should see a backup reminder toast
+backup_reminder.feature: toast: Then I should not see a backup reminder toast
+backup_reminder.feature: toast: Then I should see a safeguard prompt instead of a backup reminder toast
+backup_reminder.feature: toast: And the toast should expose a "protect_now" action that opens Settings
+backup_reminder.feature: toast: Then I should see a safeguard prompt instead of a backup reminder toast
+backup_reminder.feature: toast: And I should not see a backup reminder toast on next launch
+backup_reminder.feature: toast: Then I should not see a backup reminder toast
+backup_reminder.feature: screen: Given I am viewing the Settings screen
+ble_exchange_modes.feature: screen: Then the failed screen shows a "Switch to encrypted relay" option
+ble_exchange_modes.feature: screen: And the Link share screen is shown
+ble_exchange_modes.feature: screen: Then the "nothing found" screen is shown
+contact_actions.feature: tap: And I tap on the phone number "+1-555-123-4567"
+contact_actions.feature: tap: When I tap on the phone number
+contact_actions.feature: tap: When I tap on the phone number
+contact_actions.feature: menu: Then I should see an action menu with options:
+contact_actions.feature: tap: And I tap on the email "bob@company.com"
+contact_actions.feature: tap: When I tap on the email
+contact_actions.feature: menu: Then I should see an action menu with options:
+contact_actions.feature: tap: When I tap on the website
+contact_actions.feature: tap: When I tap on the website
+contact_actions.feature: tap: When I tap on the website
+contact_actions.feature: menu: Then I should see an action menu with options:
+contact_actions.feature: tap: When I tap on the social field
+contact_actions.feature: menu: Then I should see an action menu with options:
+contact_actions.feature: tap: When I tap on the address
+contact_actions.feature: tap: When I tap on the address
+contact_actions.feature: tap: When I tap on the address
+contact_actions.feature: tap: When I tap on the address
+contact_actions.feature: menu: Then I should see an action menu with options:
+contact_actions.feature: tap: When I tap on the custom field
+contact_actions.feature: tap: When I tap on the custom field
+contact_actions.feature: tap: When I tap on the custom field
+contact_actions.feature: menu: Then I should see an action menu with options:
+contact_actions.feature: tap: When I tap on the phone field
+contact_actions.feature: tap: When I tap on the website
+contact_actions.feature: tap: When I tap on the field
+contact_card_management.feature: tap: When I tap the help icon
+contact_card_management.feature: icon: When I tap the help icon
+contact_exchange.feature: screen: Given Alice's screen brightness is at its maximum
+contact_exchange.feature: screen: Then Alice's screen should dim while her Glance QR is shown
+contact_exchange.feature: screen: Then Alice's screen brightness should be restored
+contact_exchange.feature: screen: When Alice opens the "Nearby" screen
+contact_exchange.feature: taps: When Alice taps on Bob to exchange
+contact_exchange.feature: screen: Given Alice opens a BLE exchange screen twice
+contact_exchange.feature: tap: And Alice and Bob tap their phones together
+contact_exchange.feature: tapped: When the devices are tapped together too briefly
+contact_exchange.feature: tap: Then both should see "Tap again — exchange incomplete"
+contact_recovery.feature: taps: And Bob taps "Vouch for Recovery"
+contact_recovery.feature: screen: When the review screen is built from that proof and its verdict
+contact_recovery.feature: screen: And the fingerprint shown is the proof's new key, not a value the screen was handed
+contacts_management.feature: tap: When I tap on Bob's contact
+contacts_management.feature: screen: And I navigate to the contacts screen
+device_management.feature: screen: When I select "Remove from This Device" on the Devices screen
+device_management.feature: screen: And Device B should show the welcome screen
+duress_mode.feature: screen: When I look through every screen, settings included
+duress_mode.feature: screen: Then no screen should show a real contact, group, tag or place
+duress_mode.feature: screen: And with biometric unlock the lock screen should look as it does without duress
+duress_mode.feature: screen: And no screen should show a real contact, group, tag or place
+duress_mode.feature: screen: When biometric authentication succeeds on the lock screen
+duress_mode.feature: screen: Then the lock screen should ask for my PIN without offering biometrics
+duress_mode.feature: screen: When biometric authentication succeeds on the lock screen
+emergency_broadcast.feature: screen: When I navigate to the emergency broadcast screen
+emergency_broadcast.feature: tap: When I tap the send button
+emergency_broadcast.feature: button: When I tap the send button
+emergency_broadcast.feature: tapping: And tapping should open the alert details
+emergency_shred.feature: widget: When a panic shred or a widget shred runs
+help_faq.feature: tapping: And tapping a related FAQ should navigate to it
+identity_management.feature: screen: And I should see the identity setup screen
+identity_management.feature: screen: And I am on the identity setup screen
+identity_management.feature: screen: And I should be taken to the main screen
+identity_management.feature: screen: Given I am on the identity setup screen
+identity_management.feature: screen: And I am on the settings screen
+internationalization.feature: screens: And all screens should reflect the new language
+internationalization.feature: screen: When I view the language selection screen
+internationalization.feature: screens: When I navigate through all screens
+message_delivery.feature: button: Then I should see a "Retry" button
+message_delivery.feature: tapping: And tapping retry should attempt redelivery
+navigation.feature: screen: When I view the main screen
+navigation.feature: screen: And every other screen should be reachable from a Settings row
+navigation.feature: screen: Then the "MyInfo" screen should be active
+navigation.feature: screen: Then the "Contacts" screen should be active
+navigation.feature: screen: Given I am on the "MyInfo" screen
+navigation.feature: tap: When I tap "Preview as..."
+navigation.feature: banner: And I should see a banner "Viewing as Bob"
+navigation.feature: button: And I should see an "Exit Preview" button
+navigation.feature: tap: When I tap "Exit Preview"
+navigation.feature: banner: And the preview banner should be gone
+navigation.feature: screen: Given I am on the "MyInfo" screen
+navigation.feature: dialog: Then I should see the note "Check spam folder weekly" in the edit dialog
+navigation.feature: screen: Given I am viewing Bob's contact details on the "Contacts" screen
+navigation.feature: tap: When I tap the call action on Bob's phone number
+navigation.feature: tap: When I tap the compose action on Carol's email
+navigation.feature: tap: When I tap the open action on Bob's Twitter handle
+navigation.feature: tap: When I tap the maps action on Carol's address
+navigation.feature: tap: When I tap the browser action on Dave's URL
+navigation.feature: tap: When I tap the note area on Bob's phone number
+navigation.feature: toggle: When I toggle "Can propose contacts" to on
+navigation.feature: screen: When I switch to the "Exchange" screen
+navigation.feature: screen: When I switch to the "Groups" screen
+navigation.feature: tap: When I tap "Preview as Bob"
+navigation.feature: screen: Then I should navigate to the "MyInfo" screen in preview-as mode for Bob
+onboarding.feature: screen: Then I should see an identity check screen
+onboarding.feature: screen: Given I am on the identity check screen
+onboarding.feature: tap: When I tap "I already have an identity"
+onboarding.feature: screen: Given I am on the identity check screen
+onboarding.feature: tap: When I tap "I already have an identity"
+onboarding.feature: tapped: Given I tapped "Create new identity"
+onboarding.feature: buttons: Then I should see quick-add buttons for phone and email
+onboarding.feature: tap: And adding them should take one tap each
+onboarding.feature: screen: When I reach the "What would you like to do?" screen
+onboarding.feature: screen: When I reach the main screen for the first time
+onboarding.feature: button: And there should be a large QR code button
+onboarding.feature: tap: Given I tap the exchange button for the first time
+onboarding.feature: button: Given I tap the exchange button for the first time
+onboarding.feature: screen: When the exchange screen opens
+onboarding.feature: button: And there should be a button to start exchange
+onboarding.feature: screen: When I view any screen
+onboarding.feature: button: Then I should not see a sync button or chip
+onboarding.feature: tapping: And tapping should show the changed field
+onboarding.feature: tap: When I tap the back button
+onboarding.feature: button: When I tap the back button
+panic_widget.feature: widget: Given I have triggered panic via the widget
+panic_widget.feature: widget: When I trigger the panic widget
+panic_widget.feature: widget: Then the widget should NOT require unlocking the app
+privacy_compliance.feature: screen: And my phone can check it is me with its screen lock or biometrics
+privacy_compliance.feature: screen: When I reach the terms screen
+storage_key_upgrade.feature: screen: Then Core's unlock screen is shown
+storage_key_upgrade.feature: screen: Given the updated app started on Core's unlock screen
+storage_key_upgrade.feature: screen: Then Core's try-again screen is shown
+sync_updates.feature: screen: When I open the sync status screen
+sync_updates.feature: tap: When I tap "Sync Now"
+theming.feature: taps: When the user taps on "Catppuccin Mocha"
+visibility_labels.feature: toggle: And I should be told that entries outside every group keep their own Visible/Hidden toggle

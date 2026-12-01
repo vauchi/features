@@ -252,6 +252,28 @@ lint:planned-issue-tags:
     - node --test scripts/check-planned-issue-tags.test.mjs
     - node scripts/check-planned-issue-tags.mjs .
 
+# A step states what a person does or sees in domain words and names no
+# presentation term: screen, tap, toast, button... (ADR-078 item 14, owner
+# decision 2026-12-01, vauchi/private#1470). step-vocabulary.baseline holds
+# the 146 hits at arrival and may only shrink. The check and its term list
+# come from vauchi/scripts at the pinned VAUCHI_SCRIPTS_REF, never a branch.
+lint:step-vocabulary:
+  extends: .mr-or-main
+  stage: lint
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/node:20-alpine
+  tags: [docker]
+  needs: []
+  allow_failure: false
+  timeout: 5m
+  # vci02-ok: .mr-or-main carries only `rules:`, no before_script to preserve
+  before_script:
+    - apk add --no-cache git > /dev/null
+    - git clone --quiet --depth=1 --branch "${VAUCHI_SCRIPTS_REF}"
+      "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/vauchi/scripts.git" /tmp/scripts
+    - test -f /tmp/scripts/scripts/check-step-vocabulary.sh
+  script:
+    - sh /tmp/scripts/scripts/check-step-vocabulary.sh --baseline step-vocabulary.baseline .
+
 # ============================================================
 # Deploy Stage — Badge Pages
 # ============================================================
