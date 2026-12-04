@@ -5,8 +5,6 @@
 # (vauchi/private#620): a renamed or deleted scenario, or one nobody wrote.
 # This list may only shrink: correct the annotation to an existing scenario,
 # or remove it, then delete its line here.
-backup_format_versioning :: full backup includes identity, contacts, own card, and labels
-backup_format_versioning :: new backups use v2 format
 Full duress flow :: real contacts hidden, decoys shown, nothing sent
 accessibility :: contact items preserve a11y through engine
 accessibility :: contactdetail delete inlineconfirm has populated a11y
