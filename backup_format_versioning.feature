@@ -10,14 +10,14 @@ Feature: Backup Format Versioning
   Background:
     Given the Vauchi application is installed
   # ============================================================
-  # Current Format (v2)
+  # Current Format (version 4)
   # ============================================================
 
   @v2 @implemented
-  Scenario: New backups use v2 format
+  Scenario: New backups use version 4 format
     Given I have an existing identity
     When I create an identity backup with password "SecureP@ssw0rd!"
-    Then the backup should use format version 0x02
+    Then the backup should use format version 0x04
     And the key should be derived using Argon2id
     And the data should be encrypted with XChaCha20-Poly1305
 
@@ -58,13 +58,13 @@ Feature: Backup Format Versioning
   @detection @implemented
   Scenario: Version byte identifies backup format
     Given I have a backup file
-    When the first byte is 0x02
-    Then the backup should be treated as v2 format
+    When the first byte is 0x04
+    Then the backup should be treated as version 4 format
 
   @detection @implemented
   Scenario: Unknown version byte is rejected
     Given I have a backup file
-    When the first byte is not a known version (0x02 identity, 0x03 legacy full, 0x06 password snapshot)
+    When the first byte is not a known version (0x04 identity, 0x08 password snapshot)
     Then restoration should fail with RestoreFailed
 
   @security @implemented
@@ -81,19 +81,6 @@ Feature: Backup Format Versioning
     And I try to restore it
     Then the AEAD authentication should fail
     And no partial data should be returned
-  # ============================================================
-  # Legacy low-level full backup (v3)
-  # ============================================================
-
-  @v3 @implemented
-  Scenario: Full backup includes identity, contacts, own card, and labels
-    Given I have an existing identity with contacts and labels
-    When I create a legacy full backup with the low-level v3 API and a password
-    Then the backup should use format version 0x03
-    And it should include my identity and display name
-    And it should include my contacts (imported and exchanged)
-    And it should include my own contact card and labels
-    And nothing should be readable without the password
 
   @v6 @security @implemented
   Scenario: Full backup refuses a weak password
@@ -107,12 +94,12 @@ Feature: Backup Format Versioning
     Given I have contacts, groups and explicit per-contact sharing choices
     And some contacts are archived, blocked or ignored
     When I export a password full backup
-    Then its outer format version should be 0x07
+    Then its outer format version should be 0x08
     When I restore it onto a fresh installation and restart the application
     Then my identity, own card and contacts should match the snapshot
     And all group metadata and explicit allow and deny choices should match
     And archived, blocked and ignored contact state should match
-    And old v3 readers should reject the richer backup
+    And a version 7 backup should be refused before the password hash
 
   @v6 @implemented
   Scenario: Full backup import is atomic
