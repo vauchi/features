@@ -6,6 +6,7 @@
 # only shrink: add a test annotated `// @scenario: <stem> :: <name>`, or
 # retag the scenario @planned, then delete its line here.
 accessibility :: Helpful error messages
+backup_format_versioning :: New backups use version 4 format
 ble_exchange_modes :: Shake mode records and exchanges envelopes
 certificate_pinning :: Connection rejected with mismatched certificate
 contact_recovery :: Isolated contact meets in person and vouches
