@@ -24,7 +24,7 @@ Feature: Emergency Broadcast
   # Setup and Configuration
   # ============================================================
 
-  @setup @implemented
+  @setup @planned @issue-1375
   Scenario: Configure emergency broadcast contacts
     Given I am in the app settings
     When I navigate to "Emergency Broadcast"
@@ -32,7 +32,7 @@ Feature: Emergency Broadcast
     And I should be able to select up to 10 trusted contacts
     And selected contacts will receive alerts when triggered
 
-  @setup @implemented
+  @setup @planned @issue-1375
   Scenario: Configure alert message
     Given I am configuring emergency broadcast
     When I set up my alert message
@@ -40,7 +40,7 @@ Feature: Emergency Broadcast
     # Or I can write a custom message (max 500 chars)
     And the message is stored encrypted locally
 
-  @setup @implemented
+  @setup @planned @issue-1375
   Scenario: Configure location sharing for alerts
     Given I am configuring emergency broadcast
     When I configure location settings
@@ -48,7 +48,7 @@ Feature: Emergency Broadcast
     And I can enable "Include last known location in alerts"
     And I understand this reduces privacy for safety
 
-  @setup @implemented
+  @setup @planned @issue-1375
   Scenario: Emergency broadcast is opt-in
     Given I have just installed the app
     When I check settings
@@ -58,7 +58,7 @@ Feature: Emergency Broadcast
   # Triggering Alerts
   # ============================================================
 
-  @trigger @implemented
+  @trigger @planned @issue-1375
   Scenario: Send emergency broadcast from app
     Given I have configured emergency broadcast contacts
     When I navigate to the emergency broadcast screen
@@ -66,7 +66,7 @@ Feature: Emergency Broadcast
     Then a confirmation should appear briefly
     And the alert should be sent to all trusted contacts
 
-  @trigger @implemented
+  @trigger @planned @issue-1375
   Scenario: Emergency broadcast with confirmation
     Given I am about to send an emergency broadcast
     When I tap the send button
@@ -77,7 +77,7 @@ Feature: Emergency Broadcast
   # Alert Content and Delivery
   # ============================================================
 
-  @delivery @implemented
+  @delivery @planned @issue-1375
   Scenario: Alert message content
     Given I have triggered an emergency broadcast
     Then each trusted contact should receive:
@@ -88,21 +88,21 @@ Feature: Emergency Broadcast
       | sender_id | Anonymous sender ID (SP-32, HKDF-derived) |
     And location should only be included if enabled
 
-  @delivery @implemented
+  @delivery @planned @issue-1375
   Scenario: Alert is encrypted end-to-end
     Given I send an emergency broadcast
     Then the alert should be encrypted with each contact's shared key
     And the relay should only see encrypted blobs
     And only intended recipients can read the alert
 
-  @delivery @implemented
+  @delivery @planned @issue-1375
   Scenario: Alert looks like normal sync traffic
     Given I send an emergency broadcast
     Then to the relay it should look like a card update
     And the message size should be padded to standard sizes
     And network observers cannot distinguish it from normal sync
 
-  @delivery @implemented
+  @delivery @planned @issue-1375
   Scenario: Alert delivery to multiple contacts
     Given I have 5 trusted contacts configured
     When I send an emergency broadcast
@@ -110,7 +110,7 @@ Feature: Emergency Broadcast
     And each gets individually encrypted message
     And delivery is attempted in parallel
 
-  @receive @implemented
+  @receive @planned @issue-1375
   Scenario: Receive emergency alert notification
     Given Bob has me as a trusted contact for emergency broadcast
     When Bob sends an emergency broadcast
@@ -118,14 +118,14 @@ Feature: Emergency Broadcast
     And the notification should show "Emergency alert from Bob"
     And tapping should open the alert details
 
-  @location @implemented
+  @location @planned @issue-1375
   Scenario: Location disabled by default
     Given I am configuring emergency broadcast
     Then location sharing should be OFF by default
     And I should see a privacy notice about location
     And enabling requires explicit confirmation
 
-  @location @implemented
+  @location @planned @issue-1375
   Scenario: Include location when enabled
     Given I have enabled location sharing for alerts
     When I send an emergency broadcast
@@ -133,14 +133,14 @@ Feature: Emergency Broadcast
     And location should be approximate (city-level) not exact
     And location should be encrypted with the message
 
-  @edge @implemented
+  @edge @planned @issue-1375
   Scenario: No trusted contacts configured
     Given I have not configured any trusted contacts
     When I try to send an emergency broadcast
     Then I should be prompted to configure contacts first
     And no alert should be sent
 
-  @edge @implemented
+  @edge @planned @issue-1375
   Scenario: Blocked contact in trusted list
     Given I have blocked a contact who was in my trusted list
     Then they should be automatically removed from trusted list
@@ -148,7 +148,7 @@ Feature: Emergency Broadcast
     And they should not receive emergency broadcasts
   # promoted_to: tui!67
 
-  @edge @implemented
+  @edge @planned @issue-1375
   Scenario: Rate limiting emergency broadcasts
     Given I have sent an emergency broadcast
     When I try to send another within 1 minute
