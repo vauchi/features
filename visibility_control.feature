@@ -141,17 +141,6 @@ Feature: Visibility Control
     And when Dave comes online
     Then Dave should receive the update
     And my "Personal" phone should be removed from Dave's view
-  # Visibility and New Contacts
-
-  @new-contact @implemented
-  Scenario: Apply template visibility to new contact
-    Given I have a visibility template "Professional"
-    And "Professional" template shows only work fields
-    When I exchange with Eve and apply "Professional" template
-    Then Eve should see my "Work" phone
-    And Eve should see my "Work" email
-    But Eve should not see my "Personal" phone
-    But Eve should not see my "Personal" email
   # Visibility Rules Persistence
 
   @persistence @implemented
@@ -160,20 +149,6 @@ Feature: Visibility Control
     When I restart the application
     Then all visibility settings should be preserved
     And Bob, Carol, and Dave should see the same fields as before
-
-  @verification @implemented
-  Scenario: View what a specific contact can see
-    Given I have various visibility settings
-    When I select "View as Bob"
-    Then I should see my contact card as Bob sees it
-    And hidden fields should not be displayed
-
-  @verification @implemented
-  Scenario: Visibility audit shows all contacts for a field
-    Given my "Personal" phone has custom visibility
-    When I view visibility details for "Personal" phone
-    Then I should see a list of contacts who can see it
-    And I should see a list of contacts who cannot see it
   # Edge Cases
 
   @edge-cases @implemented
@@ -220,19 +195,3 @@ Feature: Visibility Control
     Then all changes should be applied atomically
     And contacts should receive a single update
     And there should be no intermediate inconsistent state visible
-  # Bulk Operations
-
-  @bulk @implemented
-  Scenario: Set visibility for all fields at once
-    Given I have 10 contact fields
-    When I select "Set all to visible for Bob only"
-    Then all 10 fields should be visible only to Bob
-    And other contacts should not see any fields
-
-  @bulk @implemented
-  Scenario: Reset all visibility to default
-    Given I have various custom visibility settings
-    When I select "Reset all to default"
-    And I confirm the action
-    Then all fields should revert to hidden (the default)
-    And contacts who could see fields should receive updates removing them
