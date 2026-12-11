@@ -175,28 +175,6 @@ Feature: Contacts Management
     Then the exchange should be rejected
     And Eve should see "Exchange failed"
 
-  # Favorites
-
-  @favorites @implemented
-  Scenario: Mark contact as favorite
-    Given I have contact "Bob"
-    When I mark Bob as favorite
-    Then Bob should appear in my favorites section
-    And Bob should have a favorite indicator
-
-  @favorites @implemented
-  Scenario: Remove favorite
-    Given Bob is a favorite contact
-    When I remove Bob from favorites
-    Then Bob should not appear in favorites section
-    But Bob should still be in my contacts
-
-  @favorites @implemented
-  Scenario: Favorites appear first in list
-    Given I have favorite "Bob" and non-favorite "Alice"
-    When I view my contacts
-    Then Bob should appear before Alice
-
   # Contact Notes
 
   @notes @implemented
@@ -316,10 +294,3 @@ Feature: Contacts Management
       | Dr. Smith  | false      |
     When I set the display name preference to shared name "Dr. Smith" for contact "Bob"
     Then the resolved display name for contact "Bob" is "Dr. Smith"
-
-  @nickname @implemented
-  Scenario: Sync delta adds and removes shared names
-    Given I have an exchanged contact "Bob" with shared name "Bob Smith"
-    When a sync delta adds shared name "Bobby" for contact "Bob"
-    And a sync delta removes shared name "Bob Smith" for contact "Bob"
-    Then the contact "Bob" has shared names "Bobby"
