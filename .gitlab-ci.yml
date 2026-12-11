@@ -144,7 +144,10 @@ lint:cross-cutting-blocking:
     # Floor 331 -> 316 (vauchi/private#1229): the planned scenarios moved to a
     # private record, and 15 catalog-backed steps went with them. No step was
     # rewritten; the scenarios come back with their steps when promoted.
-    - node scripts/check-step-catalog.mjs --min 316
+    # Floor 316 -> 314 (vauchi/private#1448, owner 2026-12-11): twelve
+    # scenarios the app does not offer moved to the private record with
+    # their 4 catalog-backed steps; none was rewritten.
+    - node scripts/check-step-catalog.mjs --min 314
 
     # Check feature file structure
     - |
