@@ -14,9 +14,7 @@ contact_recovery :: Reject recovery
 contact_recovery :: What is NOT recovered
 contact_recovery :: What is recovered
 identity_management :: Generate device linking QR code
-onboarding :: Demo contact removed after first real contact
 onboarding :: Demo contact updates demonstrate value
-relay_transport_security :: Defense in depth
 sealed_mailbox :: Encrypted transport is mandatory
 storage_key_upgrade :: A keychain that fails for another reason offers Try again
 storage_key_upgrade :: A keychain that needs an unlock starts on Core's unlock screen
