@@ -156,6 +156,7 @@ Feature: Contact Card Management
     Given my contact card has a phone field "Mobile" visible to contact "Bob"
     And Bob has my contact card
     When I remove the "Mobile" phone field
+    And I confirm the removal
     Then Bob should receive an update
     And Bob should no longer see the "Mobile" field on my card
   # Display Name Management
