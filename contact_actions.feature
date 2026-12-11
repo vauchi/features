@@ -137,7 +137,7 @@ Feature: Open Contact Info in External Applications
       | network   | username    | url_template                        | expected_url                         |
       | twitter   | @bobsmith   | https://twitter.com/{username}      | https://twitter.com/bobsmith         |
       | github    | bobsmith    | https://github.com/{username}       | https://github.com/bobsmith          |
-      | linkedin  | in/bobsmith | https://linkedin.com/{username}     | https://linkedin.com/in/bobsmith     |
+      | linkedin  | in/bobsmith | https://linkedin.com/in/{username}  | https://linkedin.com/in/bobsmith     |
       | instagram | bob.smith   | https://instagram.com/{username}    | https://instagram.com/bob.smith      |
       | mastodon  | @bob@mas.to | https://{instance}/@{user}          | https://mas.to/@bob                  |
 
@@ -289,4 +289,5 @@ Feature: Open Contact Info in External Applications
       | https   | Secure websites      |
       | http    | Websites             |
       | geo     | Map coordinates      |
+      | om      | Organic Maps search  |
     And all other schemes should be blocked by default
