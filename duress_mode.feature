@@ -57,7 +57,7 @@ Feature: Duress Mode
     And my normal PIN is "123456"
     When I try to set duress PIN to "123456"
     Then the PIN should be rejected
-    And I should see "Duress PIN must be different from your unlock PIN"
+    And I should see "duress password must differ from normal password"
 
   @setup @implemented
   # ADR-032 amendment 2026-11-10: without biometric unlock in front of it,
