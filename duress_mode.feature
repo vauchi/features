@@ -212,7 +212,7 @@ Feature: Duress Mode
 
   @security @implemented
   Scenario: Decoy profile has separate database
-    Given I have configured duress mode
+    Given I have configured duress mode with decoy contacts
     Then the decoy contacts should be stored in a separate database, sealed in one row of the storage file
     And the decoy database should be sealed under a mask key derived one way from the storage key
     And the mask key should not be derived from the duress credential
