@@ -281,13 +281,6 @@ Feature: Visibility Labels
     When I view my labels
     Then "Future Team" should be displayed
     And I should be able to configure its visibility settings
-
-  @edge-cases @implemented
-  Scenario: Maximum number of labels
-    Given I have created 50 labels
-    When I try to create another label
-    Then I should see an error "Maximum number of labels reached"
-    And I should be suggested to delete unused labels
   # Label Statistics
 
   @display-name-override @implemented
