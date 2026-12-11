@@ -186,7 +186,7 @@ Feature: Contact Card Management
   Scenario: Display name length limit
     Given I am editing my display name
     When I enter a name longer than 100 characters
-    Then I should see an error "Display name too long"
+    Then I should see an error "Display name cannot exceed 100 characters"
   # Avatar Management
 
   @avatar @implemented
@@ -215,16 +215,16 @@ Feature: Contact Card Management
 
   @limits @implemented
   Scenario: Maximum number of fields
-    Given my contact card has 24 fields
+    Given my contact card has 199 fields
     When I try to add another field
     Then the field should be added successfully
-    And my contact card should have 25 fields
+    And my contact card should have 200 fields
 
   @limits @implemented
   Scenario: Exceed maximum fields
-    Given my contact card has 25 fields
+    Given my contact card has 200 fields
     When I try to add another field
-    Then I should see an error "Maximum number of fields reached"
+    Then I should see an error "Maximum number of fields reached (200)"
     And the field should not be added
 
   @limits @implemented
