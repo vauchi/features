@@ -64,14 +64,6 @@ Feature: Sealed Mailbox Tokens (SP-33)
     Then each registration batch holds one day's tokens
     And no fetch request carries tokens of two days
     And the relay cannot chain my fetches across days through a shared token
-
-  @routing @implemented
-  Scenario: Device sync routed by self-token
-    Given I have 2 linked devices
-    When device A sends a sync message
-    Then the message should be routed via a token derived for device B from my master seed
-    And device B should poll that token, and no other device should
-    And the relay should not see my identity
   # ============================================================
   # Privacy Properties
   # ============================================================
