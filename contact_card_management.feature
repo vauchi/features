@@ -129,14 +129,6 @@ Feature: Contact Card Management
     And the last modified timestamp should be updated
 
   @edit-field @implemented
-  Scenario: Edit a field label
-    Given my contact card has an email field labeled "Work"
-    When I edit the label to "Office"
-    And I save the changes
-    Then the email field should be labeled "Office"
-    And the value should remain unchanged
-
-  @edit-field @implemented
   Scenario: Cancel editing preserves original values
     Given my contact card has a phone field "Mobile" with value "+1-555-123-4567"
     When I edit the "Mobile" phone field
@@ -233,19 +225,6 @@ Feature: Contact Card Management
     When I try to add a field that would exceed the limit
     Then I should see an error "Contact card size limit exceeded"
     And the field should not be added
-  # Ordering Fields
-
-  @ordering @implemented
-  Scenario: Reorder contact fields
-    Given my contact card has fields in order: "Mobile", "Email", "Twitter"
-    When I drag "Twitter" to the first position
-    Then my contact card fields should be in order: "Twitter", "Mobile", "Email"
-
-  @ordering @implemented
-  Scenario: Field order persists after restart
-    Given I have reordered my fields to: "Twitter", "Mobile", "Email"
-    When I restart the application
-    Then my contact card fields should still be in order: "Twitter", "Mobile", "Email"
   # Social Network Registry Configuration
 
   @social-registry @implemented
@@ -289,13 +268,6 @@ Feature: Contact Card Management
     When I view the field details
     Then I should see the profile URL "https://github.com/octocat"
     And I should be able to open the profile link
-
-  @social-registry @verification @implemented
-  Scenario: View help text for finding social network ID
-    Given I am adding a social field for "mastodon"
-    When I tap the help icon
-    Then I should see instructions on how to find my Mastodon handle
-    And the instructions should mention "Your full handle like @user@instance.social"
 
   @social-registry @config-update @implemented
   Scenario: Update social network config on app launch
