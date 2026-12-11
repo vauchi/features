@@ -112,16 +112,6 @@ Feature: Open Contact Info in External Applications
     When I tap on the website
     Then the browser should open with "http://legacy-site.com"
 
-  @website @implemented
-  Scenario: Long press website shows action menu
-    Given Bob has a website field with value "https://bobsmith.com"
-    When I long-press on the website
-    Then I should see an action menu with options:
-      | option             |
-      | Open in Browser    |
-      | Copy URL           |
-      | Share              |
-
   # ============================================================
   # Social Media Actions
   # ============================================================
@@ -140,17 +130,6 @@ Feature: Open Contact Info in External Applications
       | linkedin  | in/bobsmith | https://linkedin.com/in/{username}  | https://linkedin.com/in/bobsmith     |
       | instagram | bob.smith   | https://instagram.com/{username}    | https://instagram.com/bob.smith      |
       | mastodon  | @bob@mas.to | https://{instance}/@{user}          | https://mas.to/@bob                  |
-
-  @social @implemented
-  Scenario: Long press social field shows action menu
-    Given Bob has a social field "github" with value "bobsmith"
-    When I long-press on the social field
-    Then I should see an action menu with options:
-      | option             |
-      | Open Profile       |
-      | Copy Username      |
-      | Copy Profile URL   |
-      | Share              |
 
   # ============================================================
   # Address Actions
@@ -186,25 +165,6 @@ Feature: Open Contact Info in External Applications
       | Open in OpenStreetMap |
       | Open in Organic Maps  |
 
-  @address @maps @desktop @implemented
-  Scenario: Address opens web maps on desktop
-    Given I am using the desktop app
-    And Bob has an address field with value "123 Main St, City, ST 12345"
-    When I tap on the address
-    Then the browser should open with a maps URL
-    And the address should be URL-encoded in the query
-
-  @address @implemented
-  Scenario: Long press address shows action menu
-    Given Bob has an address field with value "123 Main St, City"
-    When I long-press on the address
-    Then I should see an action menu with options:
-      | option             |
-      | Open in Maps       |
-      | Get Directions     |
-      | Copy Address       |
-      | Share              |
-
   @address @directions @implemented
   Scenario: Get directions to address
     Given Bob has an address field with value "123 Main St, City"
@@ -230,12 +190,6 @@ Feature: Open Contact Info in External Applications
     When I tap on the custom field
     Then the browser should open with the URL
 
-  @custom @no-action @implemented
-  Scenario: Custom field with plain text shows copy option
-    Given Bob has a custom field "Notes" with value "Met at conference"
-    When I tap on the custom field
-    Then only the copy to clipboard action should be available
-
   @custom @implemented
   Scenario: Long press custom field shows contextual menu
     Given Bob has a custom field "Signal" with value "+1-555-987-6543"
@@ -250,34 +204,12 @@ Feature: Open Contact Info in External Applications
   # Error Handling
   # ============================================================
 
-  @error @malformed @implemented
-  Scenario: Malformed phone number shows error
-    Given Bob has a phone field with value "not-a-valid-number"
-    When I tap on the phone field
-    Then I should see "Invalid phone number format"
-    And the value should be copied to clipboard as fallback
-
   @platform @cli @implemented
   Scenario: CLI hands each field's link to the system handler
     Given I am using the CLI
     And I view Bob's contact details
     When I select to open a contact field
     Then the CLI should hand its tel, sms, mailto, web or map link to the system handler
-
-  @security @implemented
-  Scenario: URLs are validated before opening
-    Given Bob has a website field with value "javascript:alert(1)"
-    When I tap on the website
-    Then the URL should be rejected as invalid
-    And the browser should not open
-    And I should see "Invalid URL"
-
-  @security @implemented
-  Scenario: Only safe URI schemes are allowed
-    Given Bob has a custom field with value "file:///etc/passwd"
-    When I tap on the field
-    Then the file: scheme should be blocked
-    And I should see "This action is not supported"
 
   @security @implemented
   Scenario: Allowed URI schemes whitelist

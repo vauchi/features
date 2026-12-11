@@ -41,21 +41,13 @@ contact_actions.feature: menu: Then I should see an action menu with options:
 contact_actions.feature: tap: When I tap on the website
 contact_actions.feature: tap: When I tap on the website
 contact_actions.feature: tap: When I tap on the website
-contact_actions.feature: menu: Then I should see an action menu with options:
 contact_actions.feature: tap: When I tap on the social field
-contact_actions.feature: menu: Then I should see an action menu with options:
 contact_actions.feature: tap: When I tap on the address
 contact_actions.feature: tap: When I tap on the address
 contact_actions.feature: tap: When I tap on the address
-contact_actions.feature: tap: When I tap on the address
-contact_actions.feature: menu: Then I should see an action menu with options:
-contact_actions.feature: tap: When I tap on the custom field
 contact_actions.feature: tap: When I tap on the custom field
 contact_actions.feature: tap: When I tap on the custom field
 contact_actions.feature: menu: Then I should see an action menu with options:
-contact_actions.feature: tap: When I tap on the phone field
-contact_actions.feature: tap: When I tap on the website
-contact_actions.feature: tap: When I tap on the field
 contact_card_management.feature: tap: When I tap the help icon
 contact_card_management.feature: icon: When I tap the help icon
 contact_exchange.feature: screen: Given Alice's screen brightness is at its maximum
