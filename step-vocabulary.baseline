@@ -128,7 +128,6 @@ onboarding.feature: screen: When the exchange screen opens
 onboarding.feature: button: And there should be a button to start exchange
 onboarding.feature: screen: When I view any screen
 onboarding.feature: button: Then I should not see a sync button or chip
-onboarding.feature: tapping: And tapping should show the changed field
 onboarding.feature: tap: When I tap the back button
 onboarding.feature: button: When I tap the back button
 panic_widget.feature: widget: Given I have triggered panic via the widget

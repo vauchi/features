@@ -133,11 +133,9 @@ Feature: Onboarding Experience
   @demo @implemented
   Scenario: Demo contact updates demonstrate value
     Given I have the demo contact
-    When I open the app later
-    And the demo contact has "updated"
-    Then I should see an update indicator
-    And tapping should show the changed field
-    And I should understand this is how real updates work
+    And its next tip is due
+    When I open the app
+    Then the demo contact should show its next tip
 
   @demo @implemented
   Scenario: Demo contact is dismissible
