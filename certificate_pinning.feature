@@ -23,12 +23,16 @@ Feature: Certificate Pinning
     Then the connection should succeed
     And sync should proceed normally
 
+  # One calm message for any certificate the app cannot verify: a chain no
+  # bundled root trusts, a wrong name, an expired one, or a key that matches
+  # no pin (owner decision 2026-12-15, vauchi/private#896).
   @pin @implemented
   Scenario: Connection rejected with mismatched certificate
-    Given the relay presents a certificate NOT matching the pinned fingerprint
+    Given the relay presents a certificate the app cannot verify
     When I try to connect to the relay
     Then the connection should be rejected
-    And I should see a security warning about certificate mismatch
+    And I should be told the relay could not be verified
+    And I should not be told that sync failed
     And no data should be sent to the relay
 
   @pin @implemented
