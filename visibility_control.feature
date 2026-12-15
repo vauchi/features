@@ -170,8 +170,8 @@ Feature: Visibility Control
     Given Dave can see all my fields
     When I block Dave
     Then I should be asked whether to remove my info from Dave's device
-    And if I confirm, Dave should receive one final update with an empty contact card
-    And no further updates should ever be sent to Dave
+    And if I confirm, each of my devices should publish one frozen empty contact card for 28 days
+    And no later revision or edit should ever be sent to Dave
 
   @privacy @implemented
   Scenario: Contact cannot determine hidden field existence
