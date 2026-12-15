@@ -78,7 +78,7 @@ Feature: Certificate Pinning
   @mitm @implemented
   Scenario: Pin verification happens before sending data
     Given the relay presents a mismatched certificate
-    When the TLS handshake completes
+    When my client checks the certificate during the TLS handshake
     Then pin verification should occur before any application data is sent
     And my identity should not be revealed to the impersonating server
 
