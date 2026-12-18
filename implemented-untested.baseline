@@ -5,15 +5,8 @@
 # check-implemented-scenarios.py arrived (vauchi/private#268). This list may
 # only shrink: add a test annotated `// @scenario: <stem> :: <name>`, or
 # retag the scenario @planned, then delete its line here.
-accessibility :: Helpful error messages
-ble_exchange_modes :: Shake mode records and exchanges envelopes
-contact_recovery :: Isolated contact meets in person and vouches
-contact_recovery :: Recovery after losing all devices
 contact_recovery :: Reject recovery
-contact_recovery :: What is NOT recovered
 contact_recovery :: What is recovered
-identity_management :: Generate device linking QR code
-sealed_mailbox :: Encrypted transport is mandatory
 storage_key_upgrade :: A keychain that fails for another reason offers Try again
 storage_key_upgrade :: A keychain that needs an unlock starts on Core's unlock screen
 storage_key_upgrade :: The upgrade keeps everything and leaves only Core's key
