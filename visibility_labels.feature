@@ -318,7 +318,7 @@ Feature: Visibility Labels
   Scenario: Transition from groups to no-group mode
     Given I have a group "Friends" with phone field visible
     When I delete the "Friends" group
-    Then the phone field should be marked as shown
+    Then the phone field should be marked as hidden
     And I should be in no-group visibility mode
 
   @transition @implemented
