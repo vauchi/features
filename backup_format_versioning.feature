@@ -64,7 +64,7 @@ Feature: Backup Format Versioning
   @detection @implemented
   Scenario: Unknown version byte is rejected
     Given I have a backup file
-    When the first byte is not a known version (0x04 identity, 0x08 password snapshot)
+    When the first byte is not a known version (0x04 identity, 0x08 or 0x09 password snapshot)
     Then restoration should fail with RestoreFailed
 
   @security @implemented
@@ -94,7 +94,7 @@ Feature: Backup Format Versioning
     Given I have contacts, groups and explicit per-contact sharing choices
     And some contacts are archived, blocked or ignored
     When I export a password full backup
-    Then its outer format version should be 0x08
+    Then its outer format version should be 0x09
     When I restore it onto a fresh installation and restart the application
     Then my identity, own card and contacts should match the snapshot
     And all group metadata and explicit allow and deny choices should match
