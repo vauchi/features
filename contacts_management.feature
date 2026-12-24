@@ -215,6 +215,15 @@ Feature: Contacts Management
     Then a .vcf file should be generated
     And it should contain Bob's visible contact info
 
+  @address-book @planned
+  Scenario: An opted-in contact update reaches the phone address book
+    Given address-book saving is enabled for "Bob"
+    And Bob's card contains the phone number "+41 79 000 00 00"
+    When Bob changes that number to "+41 79 000 00 01"
+    And the app completes its next sync
+    Then the phone address book shows "+41 79 000 00 01" for "Bob"
+    And disabling address-book saving removes Bob's native entry
+
   # Contact List Limits
 
   @limits @implemented
