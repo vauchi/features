@@ -215,7 +215,7 @@ Feature: Contacts Management
     Then a .vcf file should be generated
     And it should contain Bob's visible contact info
 
-  @address-book @planned
+  @address-book @planned @issue-1659
   Scenario: An opted-in contact update reaches the phone address book
     Given address-book saving is enabled for "Bob"
     And Bob's card contains the phone number "+41 79 000 00 00"
