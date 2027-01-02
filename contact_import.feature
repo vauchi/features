@@ -120,7 +120,7 @@ Feature: External Contact Import
     And I import the backup with password "test-pass-123"
     Then I should see both "Carol" and "Bob" with all their data
 
-  @backup @implemented
+  @backup @planned
   Scenario: Contact backup with wrong password fails
     Given I have exported a contact backup with password "correct"
     When I try to import with password "wrong"

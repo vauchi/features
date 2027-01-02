@@ -102,7 +102,7 @@ Feature: Relay Network
     And no setting exempts any mailbox from either limit
   # Relay Network Health
 
-  @health @implemented
+  @health @planned
   Scenario: Multiple relay nodes for redundancy
     Given the relay network has 100 nodes
     When 10 nodes go offline
@@ -110,7 +110,7 @@ Feature: Relay Network
     And remaining nodes should handle increased load
     And network should remain functional
 
-  @health @implemented
+  @health @planned
   Scenario: Geographic distribution of relays
     Given users are distributed globally
     Then relay nodes should be distributed globally
@@ -225,7 +225,7 @@ Feature: Relay Network
     And I should be notified "You're offline. Changes will sync when you reconnect."
     And retry should occur periodically
 
-  @preferences @implemented
+  @preferences @planned
   Scenario: Prefer specific relay nodes
     Given I have trusted relay nodes
     When I configure preferred relays

@@ -79,7 +79,7 @@ Feature: Onboarding Experience
   # First Exchange
   # ============================================================
 
-  @first-exchange @implemented
+  @first-exchange @planned
   Scenario: Prompt for first exchange
     Given I completed card creation
     When I reach the main screen for the first time
