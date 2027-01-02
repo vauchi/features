@@ -120,13 +120,6 @@ Feature: External Contact Import
     And I import the backup with password "test-pass-123"
     Then I should see both "Carol" and "Bob" with all their data
 
-  @backup @planned
-  Scenario: Contact backup with wrong password fails
-    Given I have exported a contact backup with password "correct"
-    When I try to import with password "wrong"
-    Then the import should fail with a decryption error
-  # Device sync
-
   @sync @implemented
   Scenario: Imported contacts sync to linked device
     Given I have imported contact "Bob" on device A

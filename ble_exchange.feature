@@ -268,28 +268,6 @@ Feature: BLE Exchange Protocol Internals
     Then it should fail with InvalidState error
   # --- BLE Integration (Advertisement & Discovery) ---
 
-  @integration @advertisement @planned
-  Scenario: Create BLE advertisement with valid token and signature
-    When Alice creates a BLE advertisement
-    Then it should contain a valid exchange token
-    And it should contain a valid signature
-
-  @integration @advertisement @planned
-  Scenario: Advertisement includes correct Vauchi service UUID
-    When Alice creates a BLE advertisement
-    Then it should include the Vauchi BLE service UUID
-
-  @integration @advertisement @planned
-  Scenario: Advertisement payload fits BLE limits
-    When Alice creates a BLE advertisement
-    Then the payload should fit within BLE extended advertisement limits
-
-  @integration @advertisement @planned
-  Scenario: Advertisement serialization roundtrip
-    When Alice creates a BLE advertisement
-    And it is serialized and deserialized
-    Then all fields should be preserved
-
   @integration @discovery @implemented
   Scenario: Discover nearby devices
     Given Bob is advertising via BLE
@@ -302,47 +280,6 @@ Feature: BLE Exchange Protocol Internals
     When Alice filters by exchange token
     Then only matching devices should be returned
 
-  @integration @session @planned
-  Scenario: Exchange session creation
-    When Alice creates a BLE exchange session
-    Then it should start in Idle state with an exchange token
-
-  @integration @session @planned
-  Scenario: Session transitions to Advertising
-    Given Alice has a BLE session
-    When advertising is started
-    Then the session should transition to Advertising state
-
-  @integration @session @planned
-  Scenario: Session transitions to Scanning
-    Given Alice has a BLE session
-    When scanning is started
-    Then the session should transition to Scanning state
-
-  @integration @session @planned
-  Scenario: Connect to discovered device
-    Given Alice has discovered Bob's device
-    When Alice connects to Bob
-    Then the session should transition to Connected state
-
-  @integration @session @planned
-  Scenario: Full mock exchange with data transfer
-    Given Alice and Bob both have BLE sessions
-    When the full advertising, scanning, and exchange flow completes
-    Then both should have each other's contact data
-
-  @integration @timeout @planned
-  Scenario: Session timeout
-    Given Alice has a BLE session
-    When the session timeout expires
-    Then the session should transition to TimedOut state
-
-  @integration @cancel @planned
-  Scenario: Cancel session
-    Given Alice has an active BLE session
-    When Alice cancels the session
-    Then the session should transition to Cancelled state
-
   @integration @proximity @implemented
   Scenario: Proximity challenge and response
     Given Alice's device emits a proximity challenge
@@ -354,25 +291,6 @@ Feature: BLE Exchange Protocol Internals
     Given BLE discovery encounters an error
     When Alice attempts to scan
     Then the error should be handled gracefully
-
-  @integration @error @planned
-  Scenario: Connection requires exchange token
-    Given a discovered device without an exchange token
-    When Alice attempts to connect
-    Then the connection should be refused
-
-  @integration @error @planned
-  Scenario: Cannot exchange without connection
-    Given Alice has not connected to Bob
-    When Alice attempts to read peer data
-    Then it should fail because no connection exists
-
-  @integration @planned
-  Scenario: Session state serialization roundtrip
-    Given a BLE session in a specific state
-    When the state is serialized to JSON and deserialized
-    Then the state should be preserved
-  # --- BLE Property-Based Tests ---
 
   @proptest @crypto @implemented
   Scenario: Encrypt-decrypt roundtrip preserves arbitrary data

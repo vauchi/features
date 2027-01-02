@@ -79,14 +79,6 @@ Feature: Onboarding Experience
   # First Exchange
   # ============================================================
 
-  @first-exchange @planned
-  Scenario: Prompt for first exchange
-    Given I completed card creation
-    When I reach the main screen for the first time
-    Then I should see a prominent invitation to exchange
-    And it should say "Ready to exchange? Find someone nearby"
-    And there should be a large QR code button
-
   @first-exchange @implemented
   Scenario: First exchange tutorial
     Given I tap the exchange button for the first time

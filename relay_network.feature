@@ -102,21 +102,6 @@ Feature: Relay Network
     And no setting exempts any mailbox from either limit
   # Relay Network Health
 
-  @health @planned
-  Scenario: Multiple relay nodes for redundancy
-    Given the relay network has 100 nodes
-    When 10 nodes go offline
-    Then messages should still be deliverable
-    And remaining nodes should handle increased load
-    And network should remain functional
-
-  @health @planned
-  Scenario: Geographic distribution of relays
-    Given users are distributed globally
-    Then relay nodes should be distributed globally
-    And users should connect to nearby relays
-    And latency should be minimized
-
   @abuse @implemented
   Scenario: Rate limiting on relay nodes
     Given a user is sending excessive traffic
@@ -224,13 +209,6 @@ Feature: Relay Network
     Then the update should be queued locally
     And I should be notified "You're offline. Changes will sync when you reconnect."
     And retry should occur periodically
-
-  @preferences @planned
-  Scenario: Prefer specific relay nodes
-    Given I have trusted relay nodes
-    When I configure preferred relays
-    Then those relays should be used first
-    And fallback to other relays should occur if needed
 
   @federation @security @phase1 @implemented
   Scenario: Relay cannot read offloaded blobs

@@ -120,8 +120,6 @@ onboarding.feature: tapped: Given I tapped "Create new identity"
 onboarding.feature: buttons: Then I should see quick-add buttons for phone and email
 onboarding.feature: tap: And adding them should take one tap each
 onboarding.feature: screen: When I reach the "What would you like to do?" screen
-onboarding.feature: screen: When I reach the main screen for the first time
-onboarding.feature: button: And there should be a large QR code button
 onboarding.feature: tap: Given I tap the exchange button for the first time
 onboarding.feature: button: Given I tap the exchange button for the first time
 onboarding.feature: screen: When the exchange screen opens
